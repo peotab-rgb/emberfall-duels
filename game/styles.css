@@ -1,0 +1,48 @@
+/* styles.css — page shell only. The game itself is drawn on the 1280x800
+   canvas; CSS letterboxes it to fit any window while keeping its shape. */
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  background: #0a0f0c;
+  font-family: "Trebuchet MS", Verdana, sans-serif;
+}
+
+#stage {
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(circle at 50% 40%, #1c2b21 0%, #0a0f0c 75%);
+}
+
+#game {
+  width: min(100vw, calc(100vh * 1280 / 800));
+  height: min(100vh, calc(100vw * 800 / 1280));
+  display: block;
+  border-radius: 6px;
+  box-shadow: 0 18px 60px rgba(0, 0, 0, 0.65);
+  background: #12241a;
+}
+
+/* Shot-mode only: HTML overlay button, never drawn into the canvas. */
+#shot-download {
+  position: fixed;
+  top: 14px;
+  right: 14px;
+  z-index: 10;
+  padding: 12px 20px;
+  font-size: 17px;
+  font-weight: 800;
+  color: #1a1208;
+  background: linear-gradient(#ffd23f, #f0a832);
+  border: 2px solid #fff3d6;
+  border-radius: 12px;
+  cursor: pointer;
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.5);
+}
+
+#shot-download:hover { filter: brightness(1.08); }
